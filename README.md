@@ -1,10 +1,27 @@
+<div align="center">
+
+<img src="assets/punchtray.svg" width="96" height="96" alt="PunchTray Logo" />
+
 # PunchTray
+
+**Native C++ system-tray app showing missed Beisen iTalent attendance punches in a liquid glass card**
+
+[![Release](https://img.shields.io/github/v/release/wangchaozhi/PunchTray?color=007aff&label=Release)](https://github.com/wangchaozhi/PunchTray/releases)
+[![Stars](https://img.shields.io/github/stars/wangchaozhi/PunchTray?style=flat&color=f59e0b)](https://github.com/wangchaozhi/PunchTray/stargazers)
+
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
+[Download Latest](https://github.com/wangchaozhi/PunchTray/releases/latest)
+
+</div>
 
 A system-tray app for Beisen iTalent (北森 iTalent) attendance. It runs in the tray, calls the attendance `TableList` API on a timer, parses the "未打卡" (missed punch) records, and shows them in a frosted "liquid glass" card in the top-right corner of the screen.
 
-- Left-click the tray icon to show or hide the card. Right-click for: 立即刷新 (refresh now), 设置 (settings, e.g. updating the Cookie), 打开配置文件 (open the config file), 开机自启动 (launch at login; Windows uses the HKCU Run key, macOS a LaunchAgent, Linux `~/.config/autostart`) and 退出 (quit).
+## Features
+
+- Left-click the tray icon to show or hide the card. Right-click for: **立即刷新** (refresh now), **设置** (settings, e.g. updating the Cookie), **打开配置文件** (open the config file), **开机自启动** (launch at login; Windows uses the HKCU Run key, macOS a LaunchAgent, Linux `~/.config/autostart`), and **退出** (quit).
 - The tray icon shows a red badge with the number of missed punches, or an orange `!` when the query fails or the Cookie has expired.
-- Drag the card anywhere; the position is remembered. Double-click the card (or use 面板回到右上角 in the tray menu) to snap it back to the top-right corner.
+- Drag the card anywhere; the position is remembered. Double-click the card (or use **面板回到右上角** in the tray menu) to snap it back to the top-right corner.
 - Only one instance runs per user; launching it again just shows the existing card.
 - When a new missed punch appears, the card pops up automatically. For today's records it counts down to the punch time.
 
@@ -19,7 +36,7 @@ The config file is `config.json` in Qt's `AppConfigLocation`:
 | Linux | `~/.config/PunchTray/PunchTray/config.json` |
 
 Fields: `cookie`, `staffId`, `staffText`, `url`, `intervalMinutes`, `daysBack` (0 = today only), `autoPopup`.
-When the Cookie expires, the server returns a 302 redirect to the login page. The card then shows "登录已失效" (session expired): copy a new Cookie from the browser and paste it into 设置 (settings).
+When the Cookie expires, the server returns a 302 redirect to the login page. The card then shows "登录已失效" (session expired): copy a new Cookie from the browser and paste it into **设置** (settings).
 
 ## Build (Qt 6.5+)
 
@@ -30,17 +47,17 @@ cmake --build build --config Release
 
 On Windows, run `windeployqt --release build\Release\PunchTray.exe` afterwards. On macOS, use `macdeployqt`.
 
-## Auto update
+## Auto Update
 
-When the app starts and every 6 hours after that, it checks the latest GitHub Release. You can also check from the tray menu (检查更新).
-If a newer version exists, a notification appears. Clicking it, or choosing 更新到 vX in the tray menu, downloads the package for your platform and installs it:
+When the app starts and every 6 hours after that, it checks the latest GitHub Release. You can also check from the tray menu (**检查更新**).
+If a newer version exists, a notification appears. Clicking it, or choosing **更新到 vX** in the tray menu, downloads the package for your platform and installs it:
 
 - **Windows:** unpacks the zip over the program folder. The folder must be writable, so don't put it under Program Files.
 - **macOS:** replaces the running `.app` bundle with the one from the dmg.
 - **Linux:** replaces the running AppImage file.
 
 The app then restarts. `PunchTray --update` does the same from the command line without asking; if PunchTray is already running, the running instance performs the update. If it can't tell how it was installed, it opens the release page in the browser instead.
-While the repository is private, the GitHub API needs a token. Enter it in 设置 (Settings) → GitHub Token. A fine-grained token with read-only Contents permission is enough.
+While the repository is private, the GitHub API needs a token. Enter it in **设置** (Settings) → **GitHub Token**. A fine-grained token with read-only Contents permission is enough.
 
 ## Release
 
@@ -51,7 +68,7 @@ While the repository is private, the GitHub API needs a token. Enter it in 设�
 
 The macOS build is only ad-hoc signed. On first launch, right-click the app and choose Open.
 
-## Liquid glass
+## Liquid Glass
 
 The card captures the desktop behind it, then blurs it, boosts its saturation and magnifies it slightly to look like refraction. It adds a rim highlight, a specular sheen and a gradient bevel on top. Text switches between light and dark based on the brightness of the background.
 
