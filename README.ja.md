@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/PunchTray?color=007aff&label=Release)](https://github.com/wangchaozhi/PunchTray/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/PunchTray?style=flat&color=f59e0b)](https://github.com/wangchaozhi/PunchTray/stargazers)
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+[简体中文](README.md) | [English](README.en.md) | **日本語**
 
 [最新版をダウンロード](https://github.com/wangchaozhi/PunchTray/releases/latest)
 

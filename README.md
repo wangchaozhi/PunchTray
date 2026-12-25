@@ -4,74 +4,74 @@
 
 # PunchTray
 
-**Native C++ system-tray app showing missed Beisen iTalent attendance punches in a liquid glass card**
+**原生 C++ 系统托盘应用，以液态玻璃卡片实时提醒北森 iTalent 未打卡记录**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/PunchTray?color=007aff&label=Release)](https://github.com/wangchaozhi/PunchTray/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/PunchTray?style=flat&color=f59e0b)](https://github.com/wangchaozhi/PunchTray/stargazers)
 
-**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
 
-[Download Latest](https://github.com/wangchaozhi/PunchTray/releases/latest)
+[下载最新版](https://github.com/wangchaozhi/PunchTray/releases/latest)
 
 </div>
 
-A system-tray app for Beisen iTalent (北森 iTalent) attendance. It runs in the tray, calls the attendance `TableList` API on a timer, parses the "未打卡" (missed punch) records, and shows them in a frosted "liquid glass" card in the top-right corner of the screen.
+面向北森 iTalent 考勤的系统托盘小工具。常驻托盘定时调用考勤 `TableList` 接口，解析其中的「未打卡」记录，并在屏幕右上角以磨砂「液态玻璃」卡片形式展示提醒。
 
-## Features
+## 功能特性
 
-- Left-click the tray icon to show or hide the card. Right-click for: **立即刷新** (refresh now), **设置** (settings, e.g. updating the Cookie), **打开配置文件** (open the config file), **开机自启动** (launch at login; Windows uses the HKCU Run key, macOS a LaunchAgent, Linux `~/.config/autostart`), and **退出** (quit).
-- The tray icon shows a red badge with the number of missed punches, or an orange `!` when the query fails or the Cookie has expired.
-- Drag the card anywhere; the position is remembered. Double-click the card (or use **面板回到右上角** in the tray menu) to snap it back to the top-right corner.
-- Only one instance runs per user; launching it again just shows the existing card.
-- When a new missed punch appears, the card pops up automatically. For today's records it counts down to the punch time.
+- 左键点击托盘图标显示或隐藏卡片；右键菜单支持：**立即刷新**、**设置**（如更新 Cookie）、**打开配置文件**、**开机自启动**（Windows 使用 HKCU Run 注册表项，macOS 使用 LaunchAgent，Linux 使用 `~/.config/autostart`）以及**退出**。
+- 托盘图标会以红色角标显示未打卡条数；当查询失败或 Cookie 失效时显示橙色 `!`。
+- 支持任意拖动卡片并自动记住位置；双击卡片（或在托盘菜单点击**面板回到右上角**）可吸附回屏幕右上角。
+- 单实例运行（按用户隔离），重复启动只会唤起已有卡片。
+- 检测到新的未打卡记录时卡片自动弹出；当天记录会实时倒计时至打卡时间。
 
-## Configuration
+## 配置文件
 
-The config file is `config.json` in Qt's `AppConfigLocation`:
+配置文件 `config.json` 位于 Qt 的 `AppConfigLocation` 目录下：
 
-| Platform | Path |
+| 平台 | 路径 |
 | --- | --- |
 | Windows | `%LOCALAPPDATA%\PunchTray\PunchTray\config.json` |
 | macOS | `~/Library/Preferences/PunchTray/PunchTray/config.json` |
 | Linux | `~/.config/PunchTray/PunchTray/config.json` |
 
-Fields: `cookie`, `staffId`, `staffText`, `url`, `intervalMinutes`, `daysBack` (0 = today only), `autoPopup`.
-When the Cookie expires, the server returns a 302 redirect to the login page. The card then shows "登录已失效" (session expired): copy a new Cookie from the browser and paste it into **设置** (settings).
+配置字段：`cookie`、`staffId`、`staffText`、`url`、`intervalMinutes`、`daysBack`（`0` 表示仅查询今天）、`autoPopup`。
+当 Cookie 过期时，服务端会返回 302 跳转至登录页，卡片会提示「登录已失效」：从浏览器复制新的 Cookie 粘贴到**设置**中即可恢复。
 
-## Build (Qt 6.5+)
+## 编译构建（Qt 6.5+）
 
 ```bash
 cmake -S . -B build -DCMAKE_PREFIX_PATH=<Qt>/6.x/<kit>
 cmake --build build --config Release
 ```
 
-On Windows, run `windeployqt --release build\Release\PunchTray.exe` afterwards. On macOS, use `macdeployqt`.
+Windows 下构建完成后请执行 `windeployqt --release build\Release\PunchTray.exe`，macOS 下使用 `macdeployqt`。
 
-## Auto Update
+## 自动更新
 
-When the app starts and every 6 hours after that, it checks the latest GitHub Release. You can also check from the tray menu (**检查更新**).
-If a newer version exists, a notification appears. Clicking it, or choosing **更新到 vX** in the tray menu, downloads the package for your platform and installs it:
+程序启动时及之后每隔 6 小时会自动检查最新的 GitHub Release，也可以通过托盘菜单手动点击**检查更新**。
+发现新版本后会弹出通知，点击通知或在托盘菜单中选择**更新到 vX** 即可下载对应平台安装包并完成更新：
 
-- **Windows:** unpacks the zip over the program folder. The folder must be writable, so don't put it under Program Files.
-- **macOS:** replaces the running `.app` bundle with the one from the dmg.
-- **Linux:** replaces the running AppImage file.
+- **Windows：** 将 zip 解压覆盖到程序目录（目录必须可写，请勿放在 Program Files 下）。
+- **macOS：** 用 dmg 中的 `.app` 替换当前运行的 `.app` 包。
+- **Linux：** 替换当前运行的 AppImage 文件。
 
-The app then restarts. `PunchTray --update` does the same from the command line without asking; if PunchTray is already running, the running instance performs the update. If it can't tell how it was installed, it opens the release page in the browser instead.
-While the repository is private, the GitHub API needs a token. Enter it in **设置** (Settings) → **GitHub Token**. A fine-grained token with read-only Contents permission is enough.
+更新完成后会自动重启。也可通过命令行 `PunchTray --update` 直接静默更新；若 PunchTray 已在运行，会交由运行中的实例执行更新。如果无法识别安装方式，则自动在浏览器中打开 Release 页面。
+当仓库为私有时，调用 GitHub API 需要 Token，可在**设置** → **GitHub Token** 中填写（仅需 Contents 只读权限的 Fine-grained Token 即可）。
 
-## Release
+## 发布流程
 
-`.github/workflows/release.yml` builds Windows x64 (zip), macOS arm64 (dmg) and Linux x64 (AppImage) packages and publishes them as a GitHub Release. It runs either way:
+`.github/workflows/release.yml` 会自动构建 Windows x64（zip）、macOS arm64（dmg）和 Linux x64（AppImage）并发布为 GitHub Release，支持以下两种触发方式：
 
-- Push a tag: `git tag v1.0.1 && git push origin v1.0.1`.
-- Run "Build and Release" manually from the Actions tab. Leave the tag empty to bump the latest tag's patch version.
+- 推送 Tag：`git tag v1.0.1 && git push origin v1.0.1`。
+- 在 Actions 页面手动运行 "Build and Release"（Tag 留空会自动递增最新 Tag 的补丁版本号）。
 
-The macOS build is only ad-hoc signed. On first launch, right-click the app and choose Open.
+macOS 构建仅做 ad-hoc 签名，首次启动请右键应用选择「打开」。
 
-## Liquid Glass
+## 液态玻璃效果
 
-The card captures the desktop behind it, then blurs it, boosts its saturation and magnifies it slightly to look like refraction. It adds a rim highlight, a specular sheen and a gradient bevel on top. Text switches between light and dark based on the brightness of the background.
+卡片会截取背后的桌面画面，经过模糊、提高饱和度并轻微放大以模拟玻璃折射效果，再叠加边缘高光、镜面光泽与渐变倒角，同时根据背景亮度自动切换浅色/深色文字。
 
-- **Windows 10 2004+:** the window is excluded from screen capture (`WDA_EXCLUDEFROMCAPTURE`), so the backdrop refreshes live while the card is visible. Set `PUNCHTRAY_CAPTURABLE=1` if you need to take a screenshot of the card.
-- **macOS:** the backdrop is captured once each time the card is shown, which requires the "Screen Recording" permission. Without it, the card falls back to a semi-transparent gradient.
-- **Linux X11:** same as macOS. On Wayland, the screen can't be captured, so the card uses the fallback gradient.
+- **Windows 10 2004+：** 窗口通过 `WDA_EXCLUDEFROMCAPTURE` 排除在截屏之外，因此卡片显示时背景可实时刷新。如需对卡片截屏，可设置环境变量 `PUNCHTRAY_CAPTURABLE=1`。
+- **macOS：** 每次显示卡片时截取一次背景，需要授予「屏幕录制」权限；未授权时自动降级为半透明渐变背景。
+- **Linux X11：** 行为与 macOS 相同；Wayland 下无法截屏，自动使用降级渐变背景。
