@@ -4,6 +4,10 @@
 
 # PunchTray
 
+<p align="center">
+  <img src="docs/cover.png" alt="PunchTray cover" width="800" />
+</p>
+
 **Native C++ system-tray app showing missed Beisen iTalent attendance punches in a liquid glass card**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/PunchTray?color=007aff&label=Release)](https://github.com/wangchaozhi/PunchTray/releases)
