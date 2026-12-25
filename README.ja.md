@@ -4,6 +4,10 @@
 
 # PunchTray
 
+<p align="center">
+  <img src="docs/cover.png" alt="PunchTray cover" width="800" />
+</p>
+
 **Beisen iTalent の打刻漏れをリキッドグラスカードで表示するネイティブ C++ システムトレイアプリ**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/PunchTray?color=007aff&label=Release)](https://github.com/wangchaozhi/PunchTray/releases)
