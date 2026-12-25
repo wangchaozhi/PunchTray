@@ -4,6 +4,10 @@
 
 # PunchTray
 
+<p align="center">
+  <img src="docs/cover.png" alt="PunchTray cover" width="800" />
+</p>
+
 **原生 C++ 系统托盘应用，以液态玻璃卡片实时提醒北森 iTalent 未打卡记录**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/PunchTray?color=007aff&label=Release)](https://github.com/wangchaozhi/PunchTray/releases)
